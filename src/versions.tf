@@ -7,19 +7,19 @@ terraform {
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "3.9.0"
+      version = "3.10.0"
     }
     aws = {
       source  = "hashicorp/aws"
-      version = "6.53.0"
+      version = "6.66.0"
     }
     google = {
       source  = "hashicorp/google"
-      version = "7.39.0"
+      version = "8.4.0"
     }
     random = {
       source  = "hashicorp/random"
-      version = "3.9.0"
+      version = "3.9.1"
     }
   }
 }
