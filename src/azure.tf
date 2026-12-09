@@ -15,6 +15,14 @@ resource "azurerm_storage_account" "this" {
   location                 = azurerm_resource_group.this.location
   account_tier             = local.azure_storage_account_tier
   account_replication_type = local.azure_storage_account_replication_type
+
+  # The Storage Account only holds Actions data (artifacts, logs, caches),
+  # which GHES reads and writes as the AAD application below. The OIDC
+  # discovery documents (openid-configuration and JWKS) that Azure fetches
+  # are served by GHES itself under local.oidc_issuer_uri, not from here,
+  # so no anonymous blob access is needed. This is the azurerm 5.0 default
+  # (4.x defaulted to true) and is set explicitly to keep it that way.
+  allow_nested_items_to_be_public = false
 }
 
 # Azure Active Directory (AAD) application for OIDC
